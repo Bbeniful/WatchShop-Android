@@ -15,4 +15,6 @@ class LocalBasketDataSource @Inject constructor(
     }
 
     override suspend fun getBasket() = basketDao.getBasket()
+
+    override suspend fun getBasketSnapshot() = basketDao.getBasketSnapshot()
 }

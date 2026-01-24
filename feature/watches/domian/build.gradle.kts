@@ -1,9 +1,11 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
 }
 
 android {
-    namespace = "com.bbeniful.domian"
+    namespace = "com.bbeniful.feature.watches.domian"
     compileSdk {
         version = release(36)
     }
@@ -31,6 +33,11 @@ android {
 }
 
 dependencies {
+    implementation(projects.core.domian)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

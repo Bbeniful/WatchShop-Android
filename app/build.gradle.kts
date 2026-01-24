@@ -34,14 +34,30 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+
     }
     buildFeatures {
         compose = true
     }
+
+    kotlin {
+        compilerOptions {
+            //freeCompilerArgs.add("-Xexplicit-backing-fields")
+            freeCompilerArgs.add("-XXLanguage:+ExplicitBackingFields")
+        }
+    }
 }
 
 dependencies {
+    // for testing
+    implementation(projects.core.domian)
     implementation(projects.core.di)
+
+    implementation(projects.feature.watches.presentation)
+    implementation(projects.feature.watchDetails.presentation)
+
+    implementation(libs.bundles.nav3)
+
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.core.ktx)

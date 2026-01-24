@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bbeniful.di"
+    namespace = "com.bbeniful.core.di"
     compileSdk {
         version = release(36)
     }

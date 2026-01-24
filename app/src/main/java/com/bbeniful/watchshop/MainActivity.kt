@@ -4,29 +4,105 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
+import com.bbeniful.watchshop.navigation.Navigation
+import com.bbeniful.watchshop.state.rememberAppState
 import com.bbeniful.watchshop.ui.theme.WatchShopTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var getBasketItemCountUseCase: GetBasketItemCountUseCase
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             WatchShopTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+                val appState =
+                    rememberAppState(getBasketItemCountUseCase = getBasketItemCountUseCase)
+
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    topBar = {
+                        Row(
+                            modifier = Modifier
+                                .padding(top = 50.dp, end = 20.dp)
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            horizontalArrangement = Arrangement.End
+                        ) {
+                            BasketIcon(count = appState.basketItemCount)
+                        }
+                    }
+                ) { innerPadding ->
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        Navigation(
+                            appState = appState
+                        )
+                    }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BasketIcon(count: Int = 0) {
+    Box(modifier = Modifier.size(50.dp)) {
+
+        Icon(
+            modifier = Modifier.align(Alignment.Center),
+            painter = painterResource(R.drawable.baseline_add_shopping_cart_24),
+            contentDescription = null
+        )
+
+        if (count > 0) {
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .background(Color.Red, CircleShape)
+                    .align(Alignment.TopEnd),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = count.toString(),
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    lineHeight = 20.sp
+                )
             }
         }
     }
@@ -44,6 +120,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     WatchShopTheme {
-        Greeting("Android")
+        BasketIcon(0)
     }
 }

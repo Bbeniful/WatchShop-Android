@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import com.bbeniful.data.model.BasketEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BasketDao {
@@ -12,6 +13,9 @@ interface BasketDao {
     suspend fun insertBasket(basket: BasketEntity)
 
     @Query("SELECT * FROM basket")
-    suspend fun getBasket(): BasketEntity
+    fun getBasket(): Flow<BasketEntity?>
+
+    @Query("SELECT * FROM basket")
+    fun getBasketSnapshot(): BasketEntity?
 
 }

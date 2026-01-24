@@ -1,11 +1,14 @@
 package com.bbeniful.data.dataSource.local
 
 import com.bbeniful.data.model.BasketEntity
-import com.bbeniful.domian.model.Basket
+import kotlinx.coroutines.flow.Flow
 
 interface LocalDataSource {
 
-    suspend fun getBasket(): BasketEntity
+    suspend fun getBasket(): Flow<BasketEntity?>
 
     suspend fun saveBasket(basket: BasketEntity)
+
+    suspend fun getBasketSnapshot(): BasketEntity?
+
 }

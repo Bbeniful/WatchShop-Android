@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bbeniful.data"
+    namespace = "com.bbeniful.feature.watches.data"
     compileSdk {
         version = release(36)
     }

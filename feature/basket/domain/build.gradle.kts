@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bbeniful.domain"
+    namespace = "com.bbeniful.feature.basket.domain"
     compileSdk {
         version = release(36)
     }

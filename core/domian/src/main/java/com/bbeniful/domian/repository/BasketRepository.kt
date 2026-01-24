@@ -5,8 +5,9 @@ import com.bbeniful.domian.model.Watch
 import kotlinx.coroutines.flow.Flow
 
 interface BasketRepository {
+    suspend fun getItems(): Flow<List<Watch>>
 
-    val basketItems: Flow<List<Watch>>
+    suspend fun getBasket(): Basket?
 
     suspend fun add(watch: Watch)
 

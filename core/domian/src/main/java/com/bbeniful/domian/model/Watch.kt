@@ -2,6 +2,7 @@ package com.bbeniful.domian.model
 
 import kotlinx.serialization.Serializable
 
+
 @Serializable
 data class Watch(
     val id: Int = 0,

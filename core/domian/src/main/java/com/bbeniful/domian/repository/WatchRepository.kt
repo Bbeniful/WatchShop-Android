@@ -6,10 +6,10 @@ import kotlinx.coroutines.flow.Flow
 
 interface WatchRepository {
 
-    val watches: Flow<List<Watch>>
+    suspend fun getWatches(): Flow<List<Watch>>
 
-    suspend fun getWatch(id: Int): Watch
+   /* suspend fun getWatch(id: Int): Watch
 
-    suspend fun saveWatches(watches: List<Watch>)
+    suspend fun saveWatches(watches: List<Watch>)*/
 
 }

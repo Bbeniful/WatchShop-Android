@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="testRunner" value="CHOOSE_PER_TEST" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/core/data" />
+            <option value="$PROJECT_DIR$/core/di" />
+            <option value="$PROJECT_DIR$/core/domian" />
+            <option value="$PROJECT_DIR$/core/presentation" />
+            <option value="$PROJECT_DIR$/feature" />
+            <option value="$PROJECT_DIR$/feature/basket" />
+            <option value="$PROJECT_DIR$/feature/basket/data" />
+            <option value="$PROJECT_DIR$/feature/basket/di" />
+            <option value="$PROJECT_DIR$/feature/basket/domain" />
+            <option value="$PROJECT_DIR$/feature/basket/presentation" />
+            <option value="$PROJECT_DIR$/feature/watchDetails" />
+            <option value="$PROJECT_DIR$/feature/watchDetails/data" />
+            <option value="$PROJECT_DIR$/feature/watchDetails/di" />
+            <option value="$PROJECT_DIR$/feature/watchDetails/domain" />
+            <option value="$PROJECT_DIR$/feature/watchDetails/presentation" />
+            <option value="$PROJECT_DIR$/feature/watches" />
+            <option value="$PROJECT_DIR$/feature/watches/data" />
+            <option value="$PROJECT_DIR$/feature/watches/di" />
+            <option value="$PROJECT_DIR$/feature/watches/domian" />
+            <option value="$PROJECT_DIR$/feature/watches/presentation" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>
