@@ -55,6 +55,7 @@ dependencies {
 
     implementation(projects.feature.watches.presentation)
     implementation(projects.feature.watchDetails.presentation)
+    implementation(projects.feature.basket.presentation)
 
     implementation(libs.bundles.nav3)
 

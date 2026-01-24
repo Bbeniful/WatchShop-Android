@@ -30,7 +30,7 @@
             <option value="$PROJECT_DIR$/feature/watches" />
             <option value="$PROJECT_DIR$/feature/watches/data" />
             <option value="$PROJECT_DIR$/feature/watches/di" />
-            <option value="$PROJECT_DIR$/feature/watches/domian" />
+            <option value="$PROJECT_DIR$/feature/watches/domain" />
             <option value="$PROJECT_DIR$/feature/watches/presentation" />
           </set>
         </option>

@@ -44,7 +44,7 @@ android {
 
 dependencies {
     implementation(projects.core.domian)
-    implementation(projects.feature.watches.domian)
+    implementation(projects.feature.watches.domain)
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,7 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,6 +27,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
+import com.bbeniful.presentation.navigation.BasketRoute
 import com.bbeniful.watchshop.navigation.Navigation
 import com.bbeniful.watchshop.state.rememberAppState
 import com.bbeniful.watchshop.ui.theme.WatchShopTheme
@@ -59,7 +60,10 @@ class MainActivity : ComponentActivity() {
                                 .height(50.dp),
                             horizontalArrangement = Arrangement.End
                         ) {
-                            BasketIcon(count = appState.basketItemCount)
+                            BasketIcon(count = appState.basketItemCount) {
+                                appState.back()
+                                appState.add(BasketRoute)
+                            }
                         }
                     }
                 ) { innerPadding ->
@@ -80,8 +84,10 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun BasketIcon(count: Int = 0) {
-    Box(modifier = Modifier.size(50.dp)) {
+private fun BasketIcon(count: Int = 0, onClick: () -> Unit = {}) {
+    Box(modifier = Modifier.size(50.dp).clickable {
+        onClick()
+    }) {
 
         Icon(
             modifier = Modifier.align(Alignment.Center),
