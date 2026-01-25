@@ -1,6 +1,7 @@
 package com.bbeniful.watchshop
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,6 +22,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bbeniful.domian.provider.NetworkProvider
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
 import com.bbeniful.presentation.navigation.BasketRoute
 import com.bbeniful.watchshop.navigation.Navigation
@@ -43,6 +46,9 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var getBasketItemCountUseCase: GetBasketItemCountUseCase
 
+    @Inject
+    lateinit var networkState: NetworkProvider
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,7 +57,10 @@ class MainActivity : ComponentActivity() {
             WatchShopTheme {
 
                 val appState =
-                    rememberAppState(getBasketItemCountUseCase = getBasketItemCountUseCase)
+                    rememberAppState(
+                        getBasketItemCountUseCase = getBasketItemCountUseCase,
+                        networkState = networkState
+                    )
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -63,9 +72,16 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
-                        Navigation(
-                            appState = appState
-                        )
+                        if (appState.isNetworkConnected) {
+                            Navigation(
+                                appState = appState
+                            )
+                        } else {
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                Text(text = "No network connection")
+                            }
+                        }
+
                     }
                 }
             }
