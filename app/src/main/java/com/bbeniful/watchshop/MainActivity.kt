@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
 import com.bbeniful.presentation.navigation.BasketRoute
 import com.bbeniful.watchshop.navigation.Navigation
+import com.bbeniful.watchshop.state.AppState
 import com.bbeniful.watchshop.state.rememberAppState
 import com.bbeniful.watchshop.ui.theme.WatchShopTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -52,38 +53,9 @@ class MainActivity : ComponentActivity() {
                 val appState =
                     rememberAppState(getBasketItemCountUseCase = getBasketItemCountUseCase)
 
-                val horizontalArr = if (appState.shouldShowBack)
-                    Arrangement.SpaceBetween
-                else
-                    Arrangement.End
-
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    topBar = {
-                        Row(
-                            modifier = Modifier
-                                .padding(top = 50.dp, end = 20.dp, start = 10.dp)
-                                .fillMaxWidth()
-                                .height(50.dp),
-                            horizontalArrangement = horizontalArr
-
-                        ) {
-                            AnimatedVisibility(visible = appState.shouldShowBack) {
-                                IconButton(onClick = {
-                                    appState.back()
-                                }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.outline_arrow_back_24),
-                                        contentDescription = "back"
-                                    )
-                                }
-                            }
-
-                            BasketIcon(count = appState.basketItemCount) {
-                                appState.navigateTo(BasketRoute)
-                            }
-                        }
-                    }
+                    topBar = { HeaderBar(appState = appState) }
                 ) { innerPadding ->
 
                     Box(
@@ -130,6 +102,42 @@ private fun BasketIcon(count: Int = 0, onClick: () -> Unit = {}) {
                     fontSize = 20.sp,
                     lineHeight = 20.sp
                 )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun HeaderBar(appState: AppState) {
+
+    val horizontalArr = if (!appState.isOnTopDestination)
+        Arrangement.SpaceBetween
+    else
+        Arrangement.End
+    Row(
+        modifier = Modifier
+            .padding(top = 50.dp, end = 20.dp, start = 10.dp)
+            .fillMaxWidth()
+            .height(50.dp),
+        horizontalArrangement = horizontalArr
+
+    ) {
+        AnimatedVisibility(visible = !appState.isOnTopDestination) {
+            IconButton(onClick = {
+                appState.back()
+            }) {
+                Icon(
+                    painter = painterResource(R.drawable.outline_arrow_back_24),
+                    contentDescription = "back"
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = appState.isOnTopDestination
+        ) {
+            BasketIcon(count = appState.basketItemCount) {
+                appState.navigateTo(BasketRoute)
             }
         }
     }

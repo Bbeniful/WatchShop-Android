@@ -18,8 +18,8 @@ class AppState(
     private val getBasketItemCountUseCase: GetBasketItemCountUseCase
 ) {
 
-    val shouldShowBack: Boolean
-        get() = backStack.last() != WatchesRoute
+    val isOnTopDestination: Boolean
+        get() = backStack.last() == WatchesRoute
 
     var basketItemCount by mutableIntStateOf(0)
         private set
