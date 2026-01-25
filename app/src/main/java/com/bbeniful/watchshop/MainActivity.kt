@@ -134,7 +134,7 @@ internal fun HeaderBar(appState: AppState) {
         }
 
         AnimatedVisibility(
-            visible = appState.isOnTopDestination
+            visible = appState.isOnTopDestination || (appState.basketItemCount > 0 && appState.notOnBasketDestination)
         ) {
             BasketIcon(count = appState.basketItemCount) {
                 appState.navigateTo(BasketRoute)

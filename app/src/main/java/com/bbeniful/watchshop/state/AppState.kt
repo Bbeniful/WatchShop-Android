@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
+import com.bbeniful.presentation.navigation.BasketRoute
 import com.bbeniful.presentation.navigation.WatchesRoute
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -20,6 +21,9 @@ class AppState(
 
     val isOnTopDestination: Boolean
         get() = backStack.last() == WatchesRoute
+
+    val notOnBasketDestination: Boolean
+        get() = backStack.last() != BasketRoute
 
     var basketItemCount by mutableIntStateOf(0)
         private set
