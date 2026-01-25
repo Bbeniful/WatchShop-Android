@@ -9,6 +9,7 @@ import com.bbeniful.domian.model.Watch
 import com.bbeniful.domian.repository.BasketRepository
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 @Singleton
@@ -41,5 +42,7 @@ class BasketRepositoryImpl @Inject constructor(
     override suspend fun getBasket(): Basket? {
         return localDataSource.getBasketSnapshot()?.toModel
     }
+
+    override suspend fun getBasketFLow() = localDataSource.getBasket().map { it?.toModel }
 
 }

@@ -6,5 +6,5 @@ import jakarta.inject.Inject
 class GetBasketUseCase @Inject constructor(
     private val basketRepository: BasketRepository
 ) {
-    suspend operator fun invoke() = basketRepository.getBasket()
+    suspend operator fun invoke() = basketRepository.getBasketFLow()
 }

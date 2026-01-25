@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.bbeniful.domain.usecase.GetBasketUseCase
 import com.bbeniful.domain.usecase.RemoveItemFromBasketUseCase
 import com.bbeniful.domian.model.Watch
+import com.bbeniful.domian.model.calculateTotalPrice
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -40,18 +41,24 @@ class BasketViewModel @Inject constructor(
 
     private fun loadBasket() {
         viewModelScope.launch(Dispatchers.IO) {
-            getBasketUseCase()?.let { basket ->
+            getBasketUseCase().collect { basket ->
                 uiState.update {
-                    BasketUIState.Success(basket = basket, totalPrice = basket.totalPrice)
+                    BasketUIState.Success(
+                        basket = basket,
+                        totalPrice = basket?.calculateTotalPrice ?: 0.0
+                    )
                 }
             }
         }
     }
 
+
     private fun proceedOrder() {
     }
 
     private fun removeItemFromBasket(watch: Watch) {
-
+        viewModelScope.launch(Dispatchers.IO) {
+            removeItemFromBasketUseCase(watch = watch)
+        }
     }
 }

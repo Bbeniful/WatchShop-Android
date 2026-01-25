@@ -6,8 +6,8 @@ import com.bbeniful.domian.model.Watch
 sealed interface BasketUIState {
     data object Idle : BasketUIState
     data class Success(
-        val basket: Basket,
-        val totalPrice: Double
+        val basket: Basket? = null,
+        val totalPrice: Double = 0.0
     ) : BasketUIState
 
     data object Error : BasketUIState

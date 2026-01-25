@@ -9,6 +9,8 @@ interface BasketRepository {
 
     suspend fun getBasket(): Basket?
 
+    suspend fun getBasketFLow(): Flow<Basket?>
+
     suspend fun add(watch: Watch)
 
     suspend fun remove(watch: Watch)

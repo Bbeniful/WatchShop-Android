@@ -61,7 +61,6 @@ class MainActivity : ComponentActivity() {
                             horizontalArrangement = Arrangement.End
                         ) {
                             BasketIcon(count = appState.basketItemCount) {
-                                appState.back()
                                 appState.add(BasketRoute)
                             }
                         }
