@@ -6,11 +6,13 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import com.bbeniful.domian.provider.NetworkProvider
+import jakarta.inject.Singleton
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
+@Singleton
 class NetworkProviderImpl(
     context: Context
 ) : NetworkProvider {
@@ -35,8 +37,6 @@ class NetworkProviderImpl(
                 trySend(false)
             }
         }
-
-        // Emit initial state
         trySend(hasActiveNetwork())
 
         val request = NetworkRequest.Builder()
@@ -48,8 +48,7 @@ class NetworkProviderImpl(
         awaitClose {
             connectivityManager.unregisterNetworkCallback(callback)
         }
-    }
-        .distinctUntilChanged()
+    }.distinctUntilChanged()
 
     private fun hasActiveNetwork(): Boolean {
         val network = connectivityManager.activeNetwork ?: return false
