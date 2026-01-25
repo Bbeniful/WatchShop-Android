@@ -11,6 +11,8 @@ sealed interface BasketUIState {
     ) : BasketUIState
 
     data object Error : BasketUIState
+
+    data object EmptyList: BasketUIState
 }
 
 sealed interface BasketIntent {

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bbeniful.domain.usecase.GetBasketUseCase
 import com.bbeniful.domain.usecase.RemoveItemFromBasketUseCase
+import com.bbeniful.domian.model.Basket
 import com.bbeniful.domian.model.Watch
 import com.bbeniful.domian.model.calculateTotalPrice
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -42,13 +43,15 @@ class BasketViewModel @Inject constructor(
     private fun loadBasket() {
         viewModelScope.launch(Dispatchers.IO) {
             getBasketUseCase().collect { basket ->
-                uiState.update {
-                    BasketUIState.Success(
-                        basket = basket,
-                        totalPrice = basket?.calculateTotalPrice ?: 0.0
-                    )
-                }
+                val state = basket?.stateFromBasket ?: return@collect
+                updateState { state }
             }
+        }
+    }
+
+    private fun updateState(onUpdate: () -> BasketUIState) {
+        uiState.update {
+            onUpdate()
         }
     }
 
@@ -62,3 +65,13 @@ class BasketViewModel @Inject constructor(
         }
     }
 }
+
+private val Basket?.stateFromBasket: BasketUIState
+    get() = if (this?.items?.isEmpty() != true) {
+        BasketUIState.Success(
+            basket = this,
+            totalPrice = this?.calculateTotalPrice ?: 0.0
+        )
+    } else {
+        BasketUIState.EmptyList
+    }

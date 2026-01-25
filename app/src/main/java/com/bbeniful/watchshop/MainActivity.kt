@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,18 +52,35 @@ class MainActivity : ComponentActivity() {
                 val appState =
                     rememberAppState(getBasketItemCountUseCase = getBasketItemCountUseCase)
 
+                val horizontalArr = if (appState.shouldShowBack)
+                    Arrangement.SpaceBetween
+                else
+                    Arrangement.End
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = {
                         Row(
                             modifier = Modifier
-                                .padding(top = 50.dp, end = 20.dp)
+                                .padding(top = 50.dp, end = 20.dp, start = 10.dp)
                                 .fillMaxWidth()
                                 .height(50.dp),
-                            horizontalArrangement = Arrangement.End
+                            horizontalArrangement = horizontalArr
+
                         ) {
+                            AnimatedVisibility(visible = appState.shouldShowBack) {
+                                IconButton(onClick = {
+                                    appState.back()
+                                }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.outline_arrow_back_24),
+                                        contentDescription = "back"
+                                    )
+                                }
+                            }
+
                             BasketIcon(count = appState.basketItemCount) {
-                                appState.add(BasketRoute)
+                                appState.navigateTo(BasketRoute)
                             }
                         }
                     }
@@ -84,9 +103,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun BasketIcon(count: Int = 0, onClick: () -> Unit = {}) {
-    Box(modifier = Modifier.size(50.dp).clickable {
-        onClick()
-    }) {
+    Box(
+        modifier = Modifier
+            .size(50.dp)
+            .clickable {
+                onClick()
+            }) {
 
         Icon(
             modifier = Modifier.align(Alignment.Center),
