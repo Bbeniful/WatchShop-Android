@@ -52,10 +52,16 @@ dependencies {
     // for testing
     implementation(projects.core.domian)
     implementation(projects.core.di)
+    implementation(projects.core.presentation)
 
-    implementation(projects.feature.watches.presentation)
-    implementation(projects.feature.watchDetails.presentation)
-    implementation(projects.feature.basket.presentation)
+    implementation(projects.feature.watches.di)
+    implementation(projects.feature.basket.di)
+    implementation(projects.feature.watchDetails.di)
+
+    implementation(projects.feature.watches.api.nav)
+    implementation(projects.feature.watches.impl.presentation)
+    implementation(projects.feature.watchDetails.impl.presentation)
+    implementation(projects.feature.basket.impl.presentation)
 
     implementation(libs.bundles.nav3)
 

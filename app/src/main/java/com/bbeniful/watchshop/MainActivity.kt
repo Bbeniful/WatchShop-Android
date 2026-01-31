@@ -1,7 +1,6 @@
 package com.bbeniful.watchshop
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,7 +21,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,9 +28,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.EntryProviderScope
 import com.bbeniful.domian.provider.NetworkProvider
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
 import com.bbeniful.presentation.navigation.BasketRoute
+import com.bbeniful.presentation.navigator.Navigator
 import com.bbeniful.watchshop.navigation.Navigation
 import com.bbeniful.watchshop.state.AppState
 import com.bbeniful.watchshop.state.rememberAppState
@@ -49,6 +49,12 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var networkState: NetworkProvider
 
+    @Inject
+    lateinit var entryBuilders: Set<@JvmSuppressWildcards EntryProviderScope<Any>.() -> Unit>
+
+    @Inject
+    lateinit var navigator: Navigator
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,7 +65,8 @@ class MainActivity : ComponentActivity() {
                 val appState =
                     rememberAppState(
                         getBasketItemCountUseCase = getBasketItemCountUseCase,
-                        networkState = networkState
+                        networkState = networkState,
+                        navigator = navigator
                     )
 
                 Scaffold(
@@ -74,7 +81,8 @@ class MainActivity : ComponentActivity() {
                     ) {
                         if (appState.isNetworkConnected) {
                             Navigation(
-                                appState = appState
+                                navigator = navigator,
+                                entryBuilders = entryBuilders
                             )
                         } else {
                             Box(modifier = Modifier.fillMaxSize()) {

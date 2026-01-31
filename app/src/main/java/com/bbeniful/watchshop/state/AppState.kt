@@ -11,8 +11,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.bbeniful.domian.provider.NetworkProvider
 import com.bbeniful.domian.usecase.GetBasketItemCountUseCase
+import com.bbeniful.nav.WatchesRoute
 import com.bbeniful.presentation.navigation.BasketRoute
-import com.bbeniful.presentation.navigation.WatchesRoute
+import com.bbeniful.presentation.navigator.Navigator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -20,8 +21,11 @@ import kotlinx.coroutines.launch
 class AppState(
     coroutineScope: CoroutineScope,
     private val getBasketItemCountUseCase: GetBasketItemCountUseCase,
-    private var networkState: NetworkProvider
+    private var networkState: NetworkProvider,
+    private val navigator: Navigator
 ) {
+
+    private val backStack = navigator.backStack
 
     val isOnTopDestination: Boolean
         get() = backStack.last() == WatchesRoute
@@ -49,8 +53,6 @@ class AppState(
         }
     }
 
-    val backStack = mutableStateListOf<Any>(WatchesRoute)
-
     fun navigateTo(route: Any) = backStack.add(route)
 
     fun back() = backStack.removeLastOrNull()
@@ -60,11 +62,13 @@ class AppState(
 fun rememberAppState(
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
     getBasketItemCountUseCase: GetBasketItemCountUseCase,
-    networkState: NetworkProvider
+    networkState: NetworkProvider,
+    navigator: Navigator
 ) = remember {
     AppState(
         coroutineScope = coroutineScope,
         getBasketItemCountUseCase = getBasketItemCountUseCase,
-        networkState = networkState
+        networkState = networkState,
+        navigator = navigator
     )
 }
